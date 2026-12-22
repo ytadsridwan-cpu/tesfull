@@ -17,17 +17,6 @@ function updateProfileUI() {
   ["sideAvatar","topAvatar","accountAvatar"].forEach(id => $(id).src = profilePhoto);
   $("editNickname").value = nickname;
 }
-function finishIntro() {
-  $("introScreen").classList.add("hidden");
-  if (nickname) showApp();
-  else $("welcomeScreen").classList.remove("hidden");
-}
-const video = $("introVideo");
-video.addEventListener("ended", finishIntro);
-video.addEventListener("error", () => $("introFallback").classList.remove("hidden"));
-$("skipIntro").addEventListener("click", finishIntro);
-$("skipVideo").addEventListener("click", finishIntro);
-video.addEventListener("loadeddata", () => $("introFallback").classList.add("hidden"));
 
 function readPhoto(file, callback) {
   if (!file) return;
@@ -146,7 +135,7 @@ $("saveProfile").addEventListener("click", () => {
   $("profileStatus").textContent = "Profil berhasil disimpan di browser ini.";
 });
 
-if (nickname) {
-  // Intro tetap tampil saat halaman dibuka; setelah video selesai profil lama akan dipakai.
-}
+// Tanpa intro: profil tersimpan langsung masuk, pengguna baru langsung membuat nickname.
+if (nickname) showApp();
+else $("welcomeScreen").classList.remove("hidden");
 renderSongs();
